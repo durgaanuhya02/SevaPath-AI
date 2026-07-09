@@ -1,0 +1,43 @@
+{
+  "name": "sevapath",
+  "version": "1.0.0",
+  "description": "AI-Enabled Citizen Grievance Redressal System for Indian Government",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\" \"npm run ai:dev\"",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend:dev": "cd frontend && npm start",
+    "ai:dev": "cd ai-service && python app.py",
+    "build": "npm run frontend:build && npm run backend:build",
+    "frontend:build": "cd frontend && npm run build",
+    "backend:build": "cd backend && npm run build",
+    "test": "npm run backend:test && npm run frontend:test",
+    "backend:test": "cd backend && npm test",
+    "frontend:test": "cd frontend && npm test",
+    "db:setup": "cd backend && npm run db:migrate",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "e-governance",
+    "grievance",
+    "ai",
+    "nlp",
+    "government",
+    "india",
+    "digital-india"
+  ],
+  "author": "Government of India - Digital India Initiative",
+  "license": "PROPRIETARY",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  }
+}

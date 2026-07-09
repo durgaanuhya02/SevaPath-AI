@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sevapath
+  labels:
+    name: sevapath
+    app: sevapath-grievance-system
+    environment: production
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sevapath-config
+  namespace: sevapath
+data:
+  NODE_ENV: "production"
+  DATABASE_HOST: "sevapath-postgres"
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: "sevapath"
+  REDIS_HOST: "sevapath-redis"
+  REDIS_PORT: "6379"
+  AI_SERVICE_URL: "http://sevapath-ai:5000"
+  FRONTEND_URL: "https://sevapath.gov.in"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sevapath-secrets
+  namespace: sevapath
+type: Opaque
+data:
+  # Base64 encoded values
+  DATABASE_USER: c2V2YXBhdGhfdXNlcg==  # sevapath_user
+  DATABASE_PASSWORD: c2V2YXBhdGhfc2VjdXJlXzIwMjQ=  # sevapath_secure_2024
+  JWT_SECRET: c2V2YXBhdGhfand0X3NlY3JldF9rZXlfMjAyNF9zZWN1cmU=  # sevapath_jwt_secret_key_2024_secure
